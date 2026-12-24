@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const NAME = arg('--name', 'spritewright');
-const WORKER = (arg('--worker', 'https://spritewright-auth.zancato-t.workers.dev')).replace(/\/$/, '');
+const WORKER = (arg('--worker', 'https://spritewright-auth.snowu.workers.dev')).replace(/\/$/, '');
 const PORT = +arg('--port', '8737');
 const API = process.env.GITHUB_API || 'https://api.github.com';
 const DRY = process.argv.includes('--dry-run'); // tests: do not call wrangler

@@ -37,7 +37,7 @@
   if (q.get('accent')) opts.accent = q.get('accent');
   if (/^#?[0-9a-f]{6}$/i.test(q.get('bg') || '')) opts.background = '#' + q.get('bg').replace('#', ''); // ?bg=1a1426: the game's background, offered as "Project background"
   // Sign in with GitHub needs the small auth service in worker/. Point at yours with ?auth=https://your-worker.example or set the default below.
-  const DEFAULT_AUTH_BASE = 'https://spritewright-auth.zancato-t.workers.dev';
+  const DEFAULT_AUTH_BASE = 'https://spritewright-auth.snowu.workers.dev';
   const authQ = q.get('auth'), auth = authQ === 'off' ? '' : authQ || DEFAULT_AUTH_BASE; if (auth) opts.authBase = auth; // ?auth=off: token-only mode
   opts.accountEl = '#account'; // "Signed in as … / Sign out" next to the title
   opts.githubApp = q.get('app') || 'spritewright'; // the GitHub App people install on their repositories (link shown under the repo list)
