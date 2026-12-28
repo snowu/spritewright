@@ -16,6 +16,8 @@ jobs:
       # Installable app (Pages only, so the local server and the package stay request-free). Every app on snowu.github.io shares
       # one origin: without its own manifest (unique id, scope ./) Chrome matches another installed app and says "already installed".
       - run: cp -r pages/. site/ && sed -i 's#</head>#<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<script src="install.js" defer></script>\n</head>#' site/index.html && grep -q 'rel="manifest"' site/index.html
+      # A way back to the author's other games and tools, on this site only: the package's index.html goes into other people's projects.
+      - run: sed -i 's#>source</a></header>#>source</a><a href="https://snowu.github.io/" style="font-size:12px">more from snowu</a></header>#' site/index.html && grep -q 'more from snowu' site/index.html
       # Refresh install metadata and icons by content; keep the manifest id stable.
       - run: node scripts/version-pages.mjs site
       # Pages lets browsers cache files for 10 minutes; a versioned script URL makes every deploy load the new editor at once.
